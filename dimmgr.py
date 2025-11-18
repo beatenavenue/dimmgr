@@ -61,10 +61,9 @@ def set_day():
 
 
 def set_night():
-  set_value(night_value)
+  set_value(night_value, True)
 
-
-def set_value(value):
+def set_value(value, to_disable=False):
   cmd_str1 = (f'/usr/bin/kwriteconfig6 --file {home}/.config/powerdevilrc '
               f'--group AC --group Display --key TurnOffDisplayIdleTimeoutSec --type int {value}')
   cmd_str2 = ('/usr/bin/qdbus6 org.kde.Solid.PowerManagement '
@@ -74,6 +73,10 @@ def set_value(value):
   subprocess.run(cmd_str1, shell=True)
   subprocess.run(cmd_str2, shell=True)
   subprocess.run(cmd_str3, shell=True)
+
+  # left_mode = 'disable' if to_disable else 'enable  output.DP-4.position.1920,0 output.DP-1.position.5760,120'
+  # cmd_str4 = (f'/usr/bin/kscreen-doctor output.DP-3.{left_mode}')
+  # subprocess.run(cmd_str4, shell=True)
 
 
 menu = QMenu()
