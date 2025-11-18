@@ -1,0 +1,11 @@
+from PIL import Image
+import io
+
+with open('1f3dd.png', 'rb') as f:
+    img = Image.open(f)
+    with io.BytesIO() as buffer:
+        img.save(buffer, format='PNG')
+        binary_data = buffer.getvalue()
+        print(binary_data)
+
+
