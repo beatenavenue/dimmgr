@@ -79,6 +79,11 @@ def set_value(value, to_disable=False):
   # subprocess.run(cmd_str4, shell=True)
 
 
+def restart_powerdevil():
+  cmd_str = '/usr/bin/systemctl --user restart plasma-powerdevil.service'
+  subprocess.run(cmd_str, shell=True)
+
+
 menu = QMenu()
 option_day = QAction('SET DAY')
 option_day.triggered.connect(set_day)
@@ -89,6 +94,12 @@ option_night.triggered.connect(set_night)
 menu.addAction(option_day)
 menu.addAction(option_holiday)
 menu.addAction(option_night)
+
+# Utils submenu
+utils_menu = menu.addMenu('Utils')
+restart_pd = QAction('Restart PowerDevil')
+restart_pd.triggered.connect(restart_powerdevil)
+utils_menu.addAction(restart_pd)
 
 menu.addSeparator()
 quit = QAction('Quit')
